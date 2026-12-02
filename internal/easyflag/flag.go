@@ -34,7 +34,7 @@ func (f *Flag) DefaultTTL() time.Duration {
 }
 
 func (f *Flag) Expired() bool {
-	return f.isAlive()
+	return !f.isAlive()
 }
 
 // Set TTL to 0 to create a flag with no TTL
