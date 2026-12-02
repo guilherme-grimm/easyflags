@@ -92,31 +92,15 @@ func TestFlag_Toggle(t *testing.T) {
 				time.Sleep(time.Duration(tt.TTL+1) * time.Second)
 			}
 			err = f.Toggle()
-			require.Equal(t, tt.wantErr, err)
-			v, _ := f.Get()
+			require.ErrorIs(t, tt.wantErr, err)
+			v, err := f.Get()
+			require.ErrorIs(t, tt.wantErr, err)
+			if tt.wantSkip { // if skipped, the value should not be flipped
+				require.Equal(t, tt.flagValue, v)
+				return
+			}
 			require.Equal(t, !tt.flagValue, v)
 
-		})
-	}
-}
-
-func TestFlag_Renew(t *testing.T) {
-	tests := []struct {
-		name string // description of this test case
-		// Named input parameters for receiver constructor.
-		flagName     string
-		defaultState bool
-		ttl          int
-	}{
-		// TODO: Add test cases.
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			f, err := easyflag.New(tt.flagName, tt.defaultState, tt.ttl)
-			if err != nil {
-				t.Fatalf("could not construct receiver type: %v", err)
-			}
-			f.Renew()
 		})
 	}
 }
