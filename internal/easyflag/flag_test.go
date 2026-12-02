@@ -107,11 +107,10 @@ func TestFlag_Get_ExpiryKeepsState(t *testing.T) {
 
 func TestFlag_Renew(t *testing.T) {
 	tests := []struct {
-		name        string
-		ttl         int
-		advance     time.Duration // before Renew
-		wantErr     error
-		wantExpired bool // checked 59s after Renew
+		name    string
+		ttl     int
+		advance time.Duration // before Renew
+		wantErr error
 	}{
 		{name: "no ttl", ttl: 0, wantErr: domain.ErrFlagNoTTL},
 		{name: "alive pushes deadline", ttl: 60, advance: 50 * time.Second},

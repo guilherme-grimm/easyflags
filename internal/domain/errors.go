@@ -7,4 +7,6 @@ var (
 	ErrFlagExpired     = errors.New("flag expired")
 	ErrFlagNoTTL       = errors.New("no ttl")
 	ErrFlagEmptyName   = errors.New("empty flag name")
+	ErrFlagNotFound    = errors.New("flag not found")
+	ErrFlagExists      = errors.New("flag already exists")
 )
