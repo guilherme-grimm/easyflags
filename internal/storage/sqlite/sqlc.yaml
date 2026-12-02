@@ -1,0 +1,17 @@
+version: "2"
+sql:
+  - engine: sqlite
+    schema: schema.sql
+    queries: query.sql
+    gen:
+      go:
+        package: db
+        out: db
+        emit_interface: true
+        overrides:
+          - column: flags.state
+            go_type: bool
+          - column: flags.default_state
+            go_type: bool
+          - column: flags.default_ttl_ns
+            go_type: time.Duration
