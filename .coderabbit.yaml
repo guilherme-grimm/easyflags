@@ -1,0 +1,11 @@
+# Reviews for this repo run through the local three-model cycle; keep
+# CodeRabbit quiet. Leave description_keyword and labels unset: either
+# would re-enable reviews on match.
+reviews:
+  auto_review:
+    enabled: false
+  high_level_summary: false
+  review_status: false
+  review_info: false
+  poem: false
+  in_progress_fortune: false
