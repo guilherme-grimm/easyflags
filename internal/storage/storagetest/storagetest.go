@@ -142,6 +142,8 @@ func Run(t *testing.T, newStore func(t *testing.T) storage.Storage) {
 		require.ErrorIs(t, s.Create(cctx, mustNew(t, "a", false, 0)), context.Canceled)
 		_, err := s.Get(cctx, "a")
 		require.ErrorIs(t, err, context.Canceled)
+		require.ErrorIs(t, s.Update(cctx, mustNew(t, "a", false, 0)), context.Canceled)
+		require.ErrorIs(t, s.Delete(cctx, "a"), context.Canceled)
 		_, err = s.List(cctx)
 		require.ErrorIs(t, err, context.Canceled)
 	})
